@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" class="light selection:bg-black selection:text-[#FAD22A]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARTHICK // PORTFOLIO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700&family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyberYellow: '#FAD22A',
+                        darkbg: '#111111',
+                        panel: '#ffffff',
+                        borderClr: '#e5e5e5',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'scanline': 'scan 6s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAD22A;
+            color: #111111;
+            overflow-x: hidden;
+        }
+        
+        .grid-overlay {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+        }
+
+        @media (min-width: 1024px) {
+            body { cursor: none; }
+            a, button, input, textarea, .interactive { cursor: none; }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #FAD22A; }
+        ::-webkit-scrollbar-thumb { background: #111111; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444444; }
+
+        .perspective-context { perspective: 1200px; }
+
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        .scanline-effect::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.15), transparent);
+            animation: scan 4s linear infinite;
+            top: 0;
+            left: 0;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <div id="custom-cursor" class="fixed top-0 left-0 w-4 h-4 bg-black rounded-full pointer-events-none z-[9999] hidden lg:block transform -translate-x-1/2 -translate-y-1/2 transition-transform duration-100 ease-out0"></div>
+    <div id="cursor-glow" class="fixed top-0 left-0 w-[300px] h-[300px] bg-white/30 rounded-full pointer-events-none z-[9998] blur-[80px] hidden lg:block transform -translate-x-1/2 -translate-y-1/2"></div>
+
+    <div id="loader" class="fixed inset-0 bg-[#FAD22A] z-[10000] flex flex-col justify-between p-8 lg:p-12 font-mono text-black">
+        <div class="flex justify-between items-center text-xs text-neutral-700">
+            <div>SYS.STATUS: INITIALIZING_</div>
+            <div id="loader-date">2026.05.19</div>
+        </div>
+        <div class="w-full max-w-4xl mx-auto my-auto">
+            <div class="text-xs font-bold mb-2 tracking-widest uppercase">Booting SYSTEM Environment...      </div>
+            <div class="h-[2px] w-full bg-black/10 overflow-hidden relative">
+                <div id="loader-bar" class="absolute top-0 left-0 h-full w-0 bg-black"></div>
+            </div>
+            <div class="flex justify-between items-center mt-4">
+                <div id="loader-status" class="text-2xl lg:text-4xl font-display font-bold tracking-tighter">00%</div>
+                <div class="text-xs text-neutral-700">CORE_V4.2.0_PRIME</div>
+            </div>
+        </div>
+        <div class="text-xs text-neutral-700 text-center">© DESIGNED BY KARTHICK // 2026</div>
+    </div>
+
+    <div id="archive-loader" class="fixed inset-0 bg-black z-[10000] flex flex-col justify-between p-8 lg:p-12 font-mono text-[#FAD22A] hidden opacity-0">
+        <div class="flex justify-between items-center text-xs text-neutral-500">
+            <div id="archive-loader-title">SYS.REDIRECT: INFORMATION_FETCH_</div>
+            <div class="archive-loader-timer">0.00s</div>
+        </div>
+        <div class="w-full max-w-xl mx-auto my-auto text-center space-y-6">
+            <div id="archive-loader-subtitle" class="text-xs font-bold tracking-widest uppercase text-white animate-pulse">DECRYPTING PACKET STREAM...</div>
+            <div class="h-[1px] w-full bg-neutral-800 overflow-hidden relative">
+                <div id="archive-loader-bar" class="absolute top-0 left-0 h-full w-0 bg-[#FAD22A]"></div>
+            </div>
+            <div id="archive-loader-route" class="text-4xl font-display font-bold tracking-tighter text-white text-center uppercase">ROUTE::[FETCHING]</div>
+        </div>
+        <div class="text-xs text-neutral-500 text-center">ESTABLISHING SECURE PROTOCOL DATAFEED</div>
+    </div>
+
+    <header class="fixed top-0 left-0 w-full z-50 px-6 lg:px-12 py-6 flex justify-between items-center mix-blend-difference">
+        <a href="#" class="font-display font-bold text-xl tracking-tighter text-white uppercase group">
+            dev_<span class="text-white group-hover:text-neutral-400 transition-colors duration-300">karthick</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-8 font-mono text-xs tracking-widest text-neutral-300">
+            <a href="#about" class="hover:text-white transition-colors duration-300">01//_SYS_OPERATOR</a>
+            <a href="#projects" class="hover:text-white transition-colors duration-300">02//_WORK</a>
+            <a href="#skills" class="hover:text-white transition-colors duration-300">03//_TECH</a>
+            <a href="#contact" class="hover:text-white transition-colors duration-300">04//_CONNECT</a>
+        </nav>
+        <div class="magnetic-wrap">
+            <button class="magnetic-btn border border-white/20 bg-black text-white text-xs font-mono px-5 py-2.5 rounded-full tracking-wider hover:bg-white hover:text-black transition-all duration-300 uppercase shadow-lg" data-scramble>
+                SITE ACTIVE
+            </button>
+        </div>
+    </header>
+
+    <div id="smooth-wrapper">
+        <main id="smooth-content" class="relative z-10">
+
+            <section id="hero" class="relative min-h-screen w-full flex items-center justify-center px-6 lg:px-12 pt-24 overflow-hidden">
+                <div class="absolute inset-0 grid-overlay z-0 opacity-100"></div>
+                <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-white/40 rounded-full blur-[120px] animate-pulse-slow z-0"></div>
+
+                <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 mt-6 pb-20">
+                    <div class="lg:col-span-7 flex flex-col justify-center">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 border border-black/10 bg-black/5 rounded-full w-fit mb-6">
+                            <span class="w-1.5 h-1.5 rounded-full bg-black animate-ping"></span>
+                            <span class="text-[10px] font-mono tracking-widest text-neutral-850 font-bold uppercase">System Ready: Production Deployment v2.26</span>
+                        </div>
+                        <h1 class="font-display font-bold text-5xl sm:text-6xl xl:text-8xl tracking-tight text-black leading-[0.9] uppercase mb-6">
+                         <span class="text-white">   KARTHICK</span> CHEMIST
+                        </h1>
+                        <p class="font-sans text-neutral-800 text-lg lg:text-xl font-medium max-w-xl leading-relaxed mb-16">
+                            An elite chemsit  , a creative engineer sculpting ultra-premium interactive interfaces inspired by minimal systemic philosophy and real-time computation mechanisms.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-4 items-center mb-10">
+                            <div class="magnetic-wrap">
+                                <a href="#projects" id="explore-archive-btn" class="magnetic-btn px-8 py-4 bg-black text-[#FAD22A] font-mono text-xs font-bold rounded-sm tracking-widest hover:bg-neutral-900 transition-colors duration-300 shadow-xl" data-scramble>
+                                    EXPLORE_ARCHIVE_
+                                </a>
+                            </div>
+                            <div class="magnetic-wrap">
+                                <a href="resume.pdf" id="view-resume-btn" class="magnetic-btn px-8 py-4 border-2 border-black bg-transparent text-black font-mono text-xs font-bold rounded-sm tracking-widest hover:bg-black hover:text-[#FAD22A] transition-colors duration-300" data-scramble>
+                                    VIEW_CV_
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="hero-dashboard" class="lg:col-span-5 border border-black/20 bg-white/80 backdrop-blur-md rounded-xl p-6 font-mono text-xs relative overflow-hidden shadow-xl">
+                        <div class="absolute inset-x-0 top-0 h-[2px] bg-black"></div>
+                        <div class="flex justify-between items-center border-b border-black/10 pb-4 mb-4 text-neutral-500">
+                            <div class="flex gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
+                            </div>
+                            <div class="font-bold text-black">WORKSPACE_MODULE_01</div>
+                        </div>
+                        <div class="space-y-3 text-neutral-700">
+                            <p class="text-neutral-400">// Establishing active telemetry tunnels...</p>
+                            <p><span class="font-bold text-black">git</span> KARTHICK-2026</p>
+                            <p class="text-neutral-500">Initialized  Git repository in /users/portfolio/matrix/</p>
+                            <p><span class="font-bold text-black">npm</span> install @gsap/premium @lenis/smooth</p>
+                            <p class="text-neutral-500 text-[11px] leading-tight">
+                                + gsap@3.12.5<br>
+                                + lenis/core@1.1.13<br>
+                                Added 42 tracking arrays dynamically. Optimized refresh nodes.
+                            </p>
+                            <p><span class="font-bold text-black">neural</span> --compile --optimize-cinematic</p>
+                            <div class="bg-black text-[#FAD22A] p-3 rounded text-[11px] leading-relaxed font-mono font-bold">
+                                <span class="text-neutral-400">STATUS:</span> LEGACY<br>
+                                <span class="text-neutral-400">FPS:</span> 60.00 // SMOOTH_RENDER_ACTIVE<br>
+                                <span class="text-neutral-400">AGE:</span> 21
+                                <span class="text-neutral-400">SYS_ORIGIN:</span> 23 OCT 2005
+                            </div>
+                            <div class="pt-2 flex items-center justify-between text-[11px] text-neutral-500">
+                                <div id="terminal-typing" class="text-black font-bold"></div>
+                                <div>LOC: [40.7128° N, 74.0060° W]</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 z-10 font-mono text-[9px] tracking-widest text-neutral-700">
+                    <span class="uppercase font-bold">SCROLL_DOWN_TO_DECRYPT</span>
+                    <div class="w-[1px] h-12 bg-gradient-to-b from-black to-transparent relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1/2 bg-black animate-bounce"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" class="relative min-h-screen py-32 w-full flex items-center justify-center px-6 lg:px-12 border-t border-black/10 bg-white/20 perspective-context">
+                <div class="absolute inset-0 grid-overlay z-0 opacity-30"></div>
+                
+                <div class="w-full max-w-7xl mx-auto relative z-10">
+                    <div class="gsap-reveal-text font-mono text-xs tracking-widest text-neutral-700 font-bold uppercase flex items-center gap-3 mb-16">
+                        <span class="text-black font-bold">// 01 //</span> SYSTEM_OPERATOR_KARTHICK
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-20 items-start">
+                        
+                        <div class="lg:col-span-5 flex justify-center lg:justify-start sticky top-32">
+                            <div id="visual-id-card" class="w-full max-w-sm border border-black/20 bg-white rounded-2xl p-6 relative overflow-hidden shadow-xl group transform transition-all duration-300">
+                                <div class="absolute top-0 left-0 w-full h-[2px] bg-black"></div>
+                                
+                                <div class="flex justify-between items-start font-mono text-[10px] text-neutral-500 border-b border-black/10 pb-4 mb-6">
+                                    <div>
+                                        <p class="text-black font-bold tracking-wider">SECURE ID // ACCESS_GRANTED</p>
+                                        <p class="text-[9px] mt-0.5 text-neutral-400">ID: #https://github.com/karthickchemistofcl</p>
+                                    </div>
+                                    <div class="w-5 h-5 border border-black/30 rounded flex items-center justify-center text-black font-bold animate-pulse">▲</div>
+                                </div>
+
+                                <div id="picture-frame" class="relative w-full aspect-[4/5] bg-neutral-100 border border-black/10 rounded-lg overflow-hidden mb-6 scanline-effect transition-colors duration-500">
+                                    <div class="absolute inset-0 grid-overlay opacity-30"></div>
+                                    
+                                    <img src="lo.jpeg" 
+                                         alt="Neural Architect" 
+                                         class="w-full h-full object-cover grayscale opacity-90 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-700 ease-out">
+                                    
+                                    <div class="absolute inset-0 flex pointer-events-none z-10">
+                                        <div class="reveal-slice w-1/5 h-full bg-black"></div>
+                                        <div class="reveal-slice w-1/5 h-full bg-black"></div>
+                                        <div class="reveal-slice w-1/5 h-full bg-black"></div>
+                                        <div class="reveal-slice w-1/5 h-full bg-black"></div>
+                                        <div class="reveal-slice w-1/5 h-full bg-black"></div>
+                                    </div>
+
+                                    <div class="absolute top-2 left-2 w-2 h-2 border-t border-l border-black z-20"></div>
+                                    <div class="absolute top-2 right-2 w-2 h-2 border-t border-r border-black z-20"></div>
+                                    <div class="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-black z-20"></div>
+                                    <div class="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-black z-20"></div>
+
+                                    <div class="absolute bottom-3 left-3 font-mono text-[9px] text-[#FAD22A] bg-black px-2 py-1 rounded z-20">SYS_MATCH: 99.99%</div>
+                                </div>
+
+                                <div class="space-y-4 font-mono text-xs text-neutral-700">
+                                    <div class="grid grid-cols-2 gap-4 border-b border-black/10 pb-3">
+                                        <div>
+                                            <span class="text-[10px] text-neutral-400 block mb-0.5">DESIGNATION</span>
+                                            <span class="text-black font-bold">CHEMIST , AI DEV. </span>
+                                        </div>
+                                        <div>
+                                            <span class="text-[10px] text-neutral-400 block mb-0.5">LOCATION</span>
+                                            <span class="text-black font-bold">DINDIGUL</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between text-[10px] text-neutral-400 pt-1">
+                                        <span>SYSTEM_VITALS: ACTIVE</span>
+                                        <div class="flex gap-0.5 items-end h-3">
+                                            <span class="w-[2px] bg-black h-2 animate-pulse"></span>
+                                            <span class="w-[2px] bg-black h-3 animate-pulse" style="animation-delay: 0.2s"></span>
+                                            <span class="w-[2px] bg-black h-1 animate-pulse" style="animation-delay: 0.4s"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 space-y-12 mt-8 lg:mt-0">
+                            <h2 class="gsap-reveal-text font-display font-bold text-3xl sm:text-5xl tracking-tight text-black leading-tight uppercase ">
+                                _SYSTEM_0PERAT0R_
+                            </h2>
+                            <hr class="border-black/20">
+                            <div class="gsap-reveal-text space-y-6 font-sans text-neutral-800 font-medium leading-relaxed text-base lg:text-lg">
+                                <p>
+                                    B.Sc Chemistry graduate and AI developer passionate about building futuristic digital experiences, intelligent systems, and cinematic web interfaces. Skilled in AI-driven development, modern frontend design, automation, and immersive UI/UX engineering.
+                                </p>
+                                <p>
+Operating seamlessly at the cross-section of aesthetic design and complex frontend infrastructure. I construct modular digital architectures for forward-thinking platforms, prioritizing pixel accuracy, extreme runtime speed, and memorable reactive sensory movements.                                </p>
+                            </div>
+                            <div class="gsap-reveal-text grid grid-cols-2 gap-6 pt-6">
+                                <div class="border-l-2 border-black pl-4">
+                                    <div class="font-display font-bold text-3xl text-black">03+</div>
+                                    <div class="font-mono text-xs text-neutral-600 uppercase mt-1 font-bold">Years Production Engineering</div>
+                                </div>
+                                <div class="border-l-2 border-white pl-4">
+                                    <div class="font-display font-bold text-3xl text-white">AWRD</div>
+                                    <div class="font-mono text-xs text-neutral-600 uppercase mt-1 font-bold">Design Standard Certified</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects" class="relative py-32 w-full px-6 lg:px-12 bg-[#FAD22A]">
+                <div class="w-full max-w-7xl mx-auto mb-24">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                        <div>
+                            <div class="gsap-reveal-text font-mono text-xs tracking-widest text-neutral-700 font-bold uppercase flex items-center gap-3 mb-4">
+                                <span class="text-black font-bold">// 02 //</span> CURATED_PRODUCTIONS
+                            </div>
+                            <h2 class="gsap-reveal-text font-display font-bold text-4xl lg:text-6xl tracking-tighter uppercase text-black">SELECTED_RELEASES</h2>
+                        </div>
+                        <p class="gsap-reveal-text font-mono text-xs text-neutral-700 max-w-xs text-left md:text-right font-bold">
+                            [SCROLL INTERACTION CAPABLE // PRESETS CONFIGURED WITH DEPTH & TRANSITION SCALE CAPABILITY]
+                        </p>
+                    </div>
+                </div>
+
+                <div class="w-full max-w-5xl mx-auto space-y-24 lg:space-y-40 perspective-context">
+                    <div class="project-card sticky top-24 border border-black/20 bg-white rounded-2xl overflow-hidden shadow-xl p-6 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transform transition-all duration-300 group">
+                        <div class="lg:col-span-6 space-y-6 relative z-10">
+                            <div class="font-mono text-xs text-neutral-500 font-bold tracking-widest uppercase">ARTISAN BAKERY // EST. 2026</div>
+                            <h3 class="font-display font-bold text-3xl lg:text-4xl text-black tracking-tight uppercase">CK's Bakery</h3>
+                            <p class="font-sans text-neutral-700 text-sm leading-relaxed font-medium">
+Handcrafted breads, premium pastries, and freshly baked desserts made with authentic ingredients and timeless techniques.
+Designed to deliver warmth, flavor, and unforgettable taste experiences.</p>
+                            <div class="pt-4 magnetic-wrap inline-block">
+                                <a href="https://cksbakery.com/?srsltid=AfmBOopbHTuZHVEvBhNseyrAL8PEQ8vVW_PS46AW00n800HLzIjfbbEC" class="magnetic-btn inline-flex items-center gap-3 text-xs font-mono tracking-widest text-black font-bold group/link" data-scramble>
+                                    EXPLORE_LIVELINK<span class="text-neutral-400 group-hover/link:translate-x-1 transition-transform duration-300">→</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-6 relative rounded-xl overflow-hidden border border-black/10 aspect-video bg-neutral-50 flex items-center justify-center shadow-inner">
+                            <div class="absolute inset-0 grid-overlay opacity-30"></div>
+                            <div class="font-mono text-[11px] text-neutral-400 uppercase tracking-widest select-none font-bold"><a><img src="ck.png" alt="PREVIEW_STREAM_ONLINE"></a></div>
+                        </div>
+                    </div>
+
+                    <div class="project-card sticky top-24 border border-black/20 bg-white rounded-2xl overflow-hidden shadow-xl p-6 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transform transition-all duration-300 group">
+                        <div class="lg:col-span-6 space-y-6 relative z-10">
+                            <div class="font-mono text-xs text-neutral-500 font-bold tracking-widest uppercase">AI DEV // 2025</div>
+                            <h3 class="font-display font-bold text-3xl lg:text-4xl text-black tracking-tight uppercase">PORTFOLIO</h3>
+                            <p class="font-sans text-neutral-700 text-sm leading-relaxed font-medium">
+Building cinematic digital experiences, intelligent AI systems, and futuristic web interfaces inspired by next-generation human-computer interaction.                            </p>
+                            <div class="pt-4 magnetic-wrap inline-block">
+                                <a href="#" class="magnetic-btn inline-flex items-center gap-3 text-xs font-mono tracking-widest text-black font-bold group/link" data-scramble>
+                                    EXPLORE_LIVELINK_ <span class="text-neutral-400 group-hover/link:translate-x-1 transition-transform duration-300">→</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-6 relative rounded-xl overflow-hidden border border-black/10 aspect-video bg-neutral-50 flex items-center justify-center shadow-inner">
+                            <div class="absolute inset-0 grid-overlay opacity-30"></div>
+                            <div class="font-mono text-[11px] text-neutral-400 uppercase tracking-widest select-none font-bold"><a><img src="sp.png" alt="the web you are seing now"></a>></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills" class="relative py-32 w-full px-6 lg:px-12 bg-white/10 border-t border-b border-black/10">
+                <div class="absolute inset-0 grid-overlay z-0 opacity-20"></div>
+                <div class="w-full max-w-7xl mx-auto relative z-10">
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16 items-center">
+                        <div class="lg:col-span-5">
+                            <div class="gsap-reveal-text font-mono text-xs tracking-widest text-neutral-700 font-bold uppercase flex items-center gap-3 mb-4">
+                                <span class="text-black font-bold">// 03 //</span> CORE_CAPABILITIES
+                            </div>
+                            <h2 class="gsap-reveal-text font-display font-bold text-4xl lg:text-5xl text-black tracking-tighter uppercase mb-6">
+                                EDUCATIONS
+                            </h2>
+                            <p class="gsap-reveal-text font-sans text-neutral-800 font-medium leading-relaxed text-sm max-w-md">
+Driven by curiosity, innovation, and continuous learning, my journey combines scientific thinking with modern technology. With a background in Chemistry and a strong passion for Artificial Intelligence, I focus on building futuristic digital experiences, intelligent systems, and immersive web interfaces that blend creativity, logic, and innovation.
+                            </p>
+                        </div>
+                        
+                        <div class="gsap-reveal-text lg:col-span-7 border border-black/20 bg-white rounded-2xl p-6 lg:p-8 shadow-xl space-y-5">
+                            <div class="flex justify-between items-center text-xs font-mono border-b border-black/10 pb-3 text-neutral-500">
+                                <span>EDUCATION STACK INDEX</span>
+                                <span class="text-black font-bold">[ MATRIX_RUNNING ]</span>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between font-mono text-xs font-bold">
+                                    <span>01 // SSC (M.S.P.S.N.M.HR.SEC.SCL)</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-neutral-100 rounded-full overflow-hidden relative border border-black/5">
+                                    <div class="absolute top-0 left-0 h-full bg-black" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between font-mono text-xs font-bold">
+                                    <span>02 // HSC (M.S.P.S.N.M.HR.SEC.SCL)</span>
+                                    <span>84%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-neutral-100 rounded-full overflow-hidden relative border border-black/5">
+                                    <div class="absolute top-0 left-0 h-full bg-black" style="width: 84%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between font-mono text-xs font-bold">
+                                    <span>03 // B.Sc.CHEMISTRY (THIYAGARAJAR COLLEGE)</span>
+                                    <span>89%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-neutral-100 rounded-full overflow-hidden relative border border-black/5">
+                                    <div class="absolute top-0 left-0 h-full bg-black" style="width: 89%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="gsap-reveal-text border border-black/20 bg-white p-6 rounded-xl hover:border-black transition-colors duration-300 shadow-sm">
+                            <div class="text-xs font-mono text-neutral-400 mb-4 font-bold">01 // EDUCATIONS</div>
+                            <div class="font-display font-bold text-lg text-black mb-2 uppercase">COMPLETED</div>
+                            <div class="text-xs font-mono text-neutral-600 space-y-1 font-medium">
+                                <p>• SSC</p>
+                                <p>• HSC</p>
+                                <p>• B.Sc</p>
+                            </div>
+                        </div>
+                        <div class="gsap-reveal-text border border-black/20 bg-white p-6 rounded-xl hover:border-black transition-colors duration-300 shadow-sm">
+                            <div class="text-xs font-mono text-neutral-400 mb-4 font-bold">02 // WORK</div>
+                            <div class="font-display font-bold text-lg text-black mb-2 uppercase">RAMCO</div>
+                            <div class="text-xs font-mono text-neutral-600 space-y-1 font-medium">
+                                <p>• R&D</p>
+                                <p>• CHEMIST</p>
+                                <p>• CHENNAI</p>
+                            </div>
+                        </div>
+                        <div class="gsap-reveal-text border border-black/20 bg-white p-6 rounded-xl hover:border-black transition-colors duration-300 shadow-sm">
+                            <div class="text-xs font-mono text-neutral-400 mb-4 font-bold">03 // LANGUAGES</div>
+                            <div class="font-display font-bold text-lg text-black mb-2 uppercase">LEVEL</div>
+                            <div class="text-xs font-mono text-neutral-600 space-y-1 font-medium">
+                                <p>• Tamil — Native Proficiency</p>
+                                <p>• English — Professional Level</p>
+                                <p>• Hindi — Beginner Level</p>
+                            </div>
+                        </div>
+                        <div class="gsap-reveal-text border border-black/20 bg-white p-6 rounded-xl hover:border-black transition-colors duration-300 shadow-sm">
+                            <div class="text-xs font-mono text-neutral-400 mb-4 font-bold">04 // CODING LANGUAGES</div>
+                            <div class="font-display font-bold text-lg text-black mb-2 uppercase">Performance Ops</div>
+                            <div class="text-xs font-mono text-neutral-600 space-y-1 font-medium">
+                                <p>• HTML/CSS/JS</p>
+                                <p>• REACT/VITE</p>
+                                <p>• GSAP/LENIS</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="contact" class="relative min-h-screen py-32 w-full flex items-center justify-center px-6 lg:px-12 bg-[#FAD22A] overflow-hidden">
+                <div class="absolute inset-0 grid-overlay z-0 opacity-40"></div>
+                
+                <div class="w-full max-w-5xl mx-auto text-center relative z-10 space-y-12">
+                    <div class="gsap-reveal-text font-mono text-xs tracking-widest text-neutral-700 font-bold uppercase flex items-center justify-center gap-3">
+                        <span class="text-black font-bold">// 04 //</span> GLOBAL_COMMUNICATION_TUNNEL
+                    </div>
+                    
+                    <h2 class="gsap-reveal-text font-display font-bold text-4xl sm:text-6xl lg:text-8xl tracking-tighter text-black uppercase leading-none">
+                        LET'S COMPILE<br><span class="text-white">SOMETHING LEGENDARY</span>
+                    </h2>
+                    
+                    <p class="gsap-reveal-text font-sans text-neutral-800 text-base lg:text-lg font-medium max-w-xl mx-auto leading-relaxed">
+                        Currently reviewing enterprise platform architectures and highly selective contract opportunities for Q3/Q4 2026.
+                    </p>
+                    
+                    <div class="gsap-reveal-text pt-8 flex flex-col sm:flex-row justify-center items-center gap-6">
+                        <div class="magnetic-wrap">
+                            <a href="mailto:karthickchemistofcl@gmail.com" class="magnetic-btn px-10 py-5 bg-black text-[#FAD22A] font-mono text-xs font-bold tracking-widest hover:bg-neutral-900 transition-colors duration-300 uppercase rounded-sm shadow-2xl" data-scramble>
+                                ESTABLISH_CONNECTION
+                            </a>
+                        </div>
+                        <div class="magnetic-wrap">
+                            <a href="#contact-form-section" id="contact-gate-btn" class="magnetic-btn px-10 py-5 border border-black/40 bg-white/40 backdrop-blur-md text-black font-mono text-xs font-bold tracking-widest hover:border-black hover:bg-black hover:text-[#FAD22A] transition-all duration-300 uppercase rounded-sm shadow-md" data-scramble>
+                                CONTACT_US_
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact-form-section" class="relative min-h-screen py-32 w-full flex items-center justify-center px-6 lg:px-12 bg-black text-white overflow-hidden">
+                <div class="absolute inset-0 grid-overlay opacity-5 pointer-events-none"></div>
+                <div class="w-full max-w-3xl mx-auto relative z-10 space-y-12">
+                    
+                    <div class="space-y-4">
+                        <div class="font-mono text-xs text-[#FAD22A] tracking-widest uppercase flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-[#FAD22A] animate-pulse"></span>
+                            SECURE_DATA_INPUT_TUNNEL
+                        </div>
+                        <h2 class="font-display font-bold text-4xl lg:text-6xl tracking-tight uppercase">TRANSMIT_METRICS</h2>
+                        <p class="font-mono text-xs text-neutral-400">Complete the telemetry schema mapping below to initiate a live node request.</p>
+                    </div>
+
+                    <form class="space-y-8 font-mono text-sm relative" onsubmit="event.preventDefault();">
+                        <div class="group relative border-b border-neutral-800 focus-within:border-[#FAD22A] transition-colors duration-300 pb-2">
+                            <label class="block text-[10px] uppercase text-neutral-500 mb-1 group-focus-within:text-[#FAD22A] transition-colors">01 // CLIENT_NAME *</label>
+                            <input type="text" placeholder="ENTER FULL IDENTIFIER..." class="w-full bg-transparent outline-none border-none text-white placeholder-neutral-700 tracking-wide font-bold py-1 uppercase">
+                        </div>
+                        <div class="group relative border-b border-neutral-800 focus-within:border-[#FAD22A] transition-colors duration-300 pb-2">
+                            <label class="block text-[10px] uppercase text-neutral-500 mb-1 group-focus-within:text-[#FAD22A] transition-colors">02 // DIGITAL_EMAIL *</label>
+                            <input type="email" placeholder="IDENTIFIER@DOMAIN.COM..." class="w-full bg-transparent outline-none border-none text-white placeholder-neutral-700 tracking-wide font-bold py-1">
+                        </div>
+                        <div class="group relative border-b border-neutral-800 focus-within:border-[#FAD22A] transition-colors duration-300 pb-2">
+                            <label class="block text-[10px] uppercase text-neutral-500 mb-1 group-focus-within:text-[#FAD22A] transition-colors">03 // PHONE_NODE</label>
+                            <input type="tel" placeholder="+00 000 000 0000..." class="w-full bg-transparent outline-none border-none text-white placeholder-neutral-700 tracking-wide font-bold py-1">
+                        </div>
+                        <div class="group relative border-b border-neutral-800 focus-within:border-[#FAD22A] transition-colors duration-300 pb-2">
+                            <label class="block text-[10px] uppercase text-neutral-500 mb-1 group-focus-within:text-[#FAD22A] transition-colors">04 // CORPORATE_COMPANY</label>
+                            <input type="text" placeholder="ENTER ENTITY NAME..." class="w-full bg-transparent outline-none border-none text-white placeholder-neutral-700 tracking-wide font-bold py-1 uppercase">
+                        </div>
+                        <div class="group relative border-b border-neutral-800 focus-within:border-[#FAD22A] transition-colors duration-300 pb-2">
+                            <label class="block text-[10px] uppercase text-neutral-500 mb-1 group-focus-within:text-[#FAD22A] transition-colors">05 // PROJECT_BRIEF_DESCR *</label>
+                            <textarea rows="3" placeholder="DESCRIBE THE SYSTEM PARAMETERS..." class="w-full bg-transparent outline-none border-none text-white placeholder-neutral-700 tracking-wide font-bold py-1 uppercase resize-none"></textarea>
+                        </div>
+
+                        <div class="pt-4">
+                            <div class="magnetic-wrap inline-block">
+                                <button type="submit" class="magnetic-btn px-8 py-4 bg-[#FAD22A] text-black font-mono text-xs font-bold tracking-widest hover:bg-white transition-colors duration-300 uppercase rounded-sm" data-scramble>
+                                    TRANSMIT_DATAPACKET_
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="absolute bottom-8 left-0 w-full px-6 lg:px-12 flex flex-col md:flex-row justify-between items-center gap-4 font-mono text-[10px] text-neutral-500 font-bold">
+                    <div>DESIGNED & CODED // KARTHICK ©2026</div>
+                    <div class="flex gap-6">
+                        <a href="#" class="hover:text-white transition-colors">INSTAGRAM//_</a>
+                        <a href="#" class="hover:text-white transition-colors">GITHUB//_</a>
+                        <a href="#" class="hover:text-white transition-colors">LINKEDIN//_</a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // 1. SYSTEM INITIAL BOOT LOADER
+        document.addEventListener('DOMContentLoaded', () => {
+            const loader = document.getElementById('loader');
+            const loaderBar = document.getElementById('loader-bar');
+            const loaderStatus = document.getElementById('loader-status');
+            
+            let count = 0;
+            const counterInterval = setInterval(() => {
+                count += Math.floor(Math.random() * 8) + 2;
+                if (count >= 100) {
+                    count = 100;
+                    clearInterval(counterInterval);
+                    
+                    gsap.timeline()
+                        .to(loaderBar, { width: '100%', duration: 0.3 })
+                        .to(loader, { yPercent: -100, duration: 1.2, ease: 'power4.inOut', delay: 0.2 })
+                        .from('#hero h1', { y: 100, opacity: 0, duration: 1.2, ease: 'power4.out' }, '-=0.6')
+                        .from('#hero p', { y: 40, opacity: 0, duration: 1, ease: 'power3.out' }, '-=0.9')
+                        .from('#hero-dashboard', { scale: 0.95, opacity: 0, duration: 1.4, ease: 'elastic.out(1, 0.75)' }, '-=1')
+                        .from('header', { y: -40, opacity: 0, duration: 1 }, '-=1.2');
+                }
+                loaderStatus.innerText = `${String(count).padStart(2, '0')}%`;
+                loaderBar.style.width = `${count}%`;
+            }, 30);
+
+            document.getElementById('loader-date').innerText = new Date().toISOString().slice(0,10).replace(/-/g, '.');
+        });
+
+        // 2. SMOOTH SCROLL LENIS INTEGRATION
+        const lenis = new Lenis({
+            duration: 1.4,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 3. PREMIUM GLOBAL CURSOR INTERACTOR
+        const cursor = document.getElementById('custom-cursor');
+        const glow = document.getElementById('cursor-glow');
+
+        if(cursor && glow) {
+            window.addEventListener('mousemove', (e) => {
+                gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1, ease: 'power2.out' });
+                gsap.to(glow, { x: e.clientX, y: e.clientY, duration: 0.6, ease: 'power3.out' });
+            });
+
+            document.querySelectorAll('a, button, input, textarea, .interactive, [data-scramble]').forEach(elem => {
+                elem.addEventListener('mouseenter', () => { cursor.classList.add('scale-[2.5]', 'bg-white'); });
+                elem.addEventListener('mouseleave', () => { cursor.classList.remove('scale-[2.5]', 'bg-white'); });
+            });
+        }
+
+        // 4. HACKER-INSPIRED TEXT SCRAMBLE HOVER FUNCTIONALITY
+        class TextScramble {
+            constructor(el) {
+                this.el = el;
+                this.chars = '!<>-_\\/[]{}—=+*^?#________';
+                this.update = this.update.bind(this);
+            }
+            setText(newText) {
+                this.oldText = this.el.innerText;
+                this.newText = newText;
+                this.promise = new Promise((resolve) => this.resolve = resolve);
+                this.queue = [];
+                for (let i = 0; i < this.newText.length; i++) {
+                    const from = this.oldText[i] || '';
+                    const to = this.newText[i] || '';
+                    const start = Math.floor(Math.random() * 20);
+                    const end = start + Math.floor(Math.random() * 20);
+                    this.queue.push({ from, to, start, end });
+                }
+                cancelAnimationFrame(this.frameId);
+                this.frame = 0;
+                this.update();
+                return this.promise;
+            }
+            update() {
+                let output = '';
+                let complete = 0;
+                for (let i = 0, n = this.queue.length; i < n; i++) {
+                    let { from, to, start, end, char } = this.queue[i];
+                    if (this.frame >= end) {
+                        complete++;
+                        output += to;
+                    } else if (this.frame >= start) {
+                        if (!char || Math.random() < 0.28) {
+                            char = this.randomChar();
+                            this.queue[i].char = char;
+                        }
+                        output += `<span class="text-neutral-400 font-bold">${char}</span>`;
+                    } else {
+                        output += from;
+                    }
+                }
+                this.el.innerHTML = output;
+                if (complete === this.queue.length) {
+                    this.resolve();
+                } else {
+                    this.frameId = requestAnimationFrame(this.update);
+                    this.frame++;
+                }
+            }
+            randomChar() { return this.chars[Math.floor(Math.random() * this.chars.length)]; }
+        }
+
+        document.querySelectorAll('[data-scramble]').forEach(button => {
+            const scrambler = new TextScramble(button);
+            const originalText = button.innerText;
+            button.addEventListener('mouseenter', () => { scrambler.setText(originalText); });
+        });
+
+        // 5. MAGNETIC BUTTON COMPONENT LOGIC
+        const magneticWraps = document.querySelectorAll('.magnetic-wrap');
+        magneticWraps.forEach(wrap => {
+            const btn = wrap.querySelector('.magnetic-btn');
+            wrap.addEventListener('mousemove', (e) => {
+                const bound = wrap.getBoundingClientRect();
+                const x = e.clientX - bound.left - (bound.width / 2);
+                const y = e.clientY - bound.top - (bound.height / 2);
+                gsap.to(btn, { x: x * 0.45, y: y * 0.45, duration: 0.3, ease: 'power2.out' });
+            });
+            wrap.addEventListener('mouseleave', () => {
+                gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.5)' });
+            });
+        });
+
+        // 6. HERO DASHBOARD AUTOMATED TYPING SIMULATION
+        const typingTarget = document.getElementById('terminal-typing');
+        const phrases = ['matrix.compile()', 'await designSystem()', 'optimizing_node_trees'];
+        let phraseIdx = 0; let letterIdx = 0; let currentPhrase = ''; let isDeleting = false;
+
+        function typePipeline() {
+            const fullPhrase = phrases[phraseIdx];
+            if (isDeleting) { currentPhrase = fullPhrase.substring(0, letterIdx - 1); letterIdx--; } 
+            else { currentPhrase = fullPhrase.substring(0, letterIdx + 1); letterIdx++; }
+            typingTarget.innerHTML = `> ${currentPhrase}<span class="animate-pulse">|</span>`;
+            let typeSpeed = isDeleting ? 40 : 100;
+            if (!isDeleting && letterIdx === fullPhrase.length) { typeSpeed = 2000; isDeleting = true; } 
+            else if (isDeleting && letterIdx === 0) { isDeleting = false; phraseIdx = (phraseIdx + 1) % phrases.length; typeSpeed = 400; }
+            setTimeout(typePipeline, typeSpeed);
+        }
+        setTimeout(typePipeline, 1000);
+
+        // 7. ALTERATION: GLOBAL TEXT REVEAL ANIMATIONS ON EVERY PAGE SCROLL
+        gsap.utils.toArray('.gsap-reveal-text').forEach(textBlock => {
+            gsap.from(textBlock, {
+                scrollTrigger: {
+                    trigger: textBlock,
+                    start: 'top 88%',
+                    toggleActions: 'play none none none'
+                },
+                opacity: 0,
+                y: 50,
+                duration: 1.1,
+                ease: 'power3.out'
+            });
+        });
+
+        // Alternate Slices Reveal for Image
+        const slices = gsap.utils.toArray('.reveal-slice');
+        gsap.timeline({
+            scrollTrigger: {
+                trigger: '#picture-frame',
+                start: 'top 75%',
+                toggleActions: 'play none none none'
+            }
+        }).to(slices, {
+            yPercent: (i) => (i % 2 === 0 ? -100 : 100),
+            stagger: 0.1,
+            duration: 1.2,
+            ease: 'power4.inOut'
+        });
+
+        // 3D Tilt Card Component
+        function apply3DTilt(elementSelector, intensity = 0.015) {
+            document.querySelectorAll(elementSelector).forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    if (window.innerWidth < 1024) return; 
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left - (rect.width/2);
+                    const y = e.clientY - rect.top - (rect.height/2);
+                    gsap.to(card, { rotateX: -y * intensity, rotateY: x * intensity, transformPerspective: 1200, duration: 0.4, ease: 'power2.out' });
+                });
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.6, ease: 'power3.out' });
+                });
+            });
+        }
+        apply3DTilt('#visual-id-card', 0.03); 
+        apply3DTilt('.project-card', 0.015);
+
+        // Stacked Project Pinning
+        const projectCards = gsap.utils.toArray('.project-card');
+        projectCards.forEach((card, index) => {
+            if (index === projectCards.length - 1) return;
+            gsap.to(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 10%',
+                    endTrigger: '#projects',
+                    end: 'bottom bottom',
+                    pinType: 'transform',
+                    scrub: true,
+                },
+                scale: 0.95 - (index * 0.02),
+                opacity: 0.5,
+                filter: 'blur(4px)',
+                ease: 'none'
+            });
+        });
+
+        // 8. ALTERATION: UNIVERSAL REUSABLE ROUTE TRANSITION INTERMEDIATE LOADER PROCESSOR
+        const archiveLoader = document.getElementById('archive-loader');
+        const archiveLoaderBar = document.getElementById('archive-loader-bar');
+        const archiveTimer = document.querySelector('.archive-loader-timer');
+        const loaderTitle = document.getElementById('archive-loader-title');
+        const loaderSubtitle = document.getElementById('archive-loader-subtitle');
+        const loaderRoute = document.getElementById('archive-loader-route');
+
+        function triggerPipelineTransition(options) {
+            // Configure layout content dynamically
+            loaderTitle.innerText = options.title || 'SYS.REDIRECT: TELEMETRY_';
+            loaderSubtitle.innerText = options.subtitle || 'DECRYPTING CORRUPT DATA SEGMENTS...';
+            loaderRoute.innerText = `ROUTE::[${options.routeName || 'UNKNOWN'}]`;
+
+            gsap.set(archiveLoader, { display: 'flex' });
+            archiveTimer.innerText = "0.00s";
+            
+            let startTime = performance.now();
+            let timerInterval = setInterval(() => {
+                let elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+                archiveTimer.innerText = `${elapsed}s`;
+            }, 30);
+
+            gsap.timeline()
+                .to(archiveLoader, { opacity: 1, duration: 0.4, ease: 'power2.out' })
+                .to(archiveLoaderBar, { 
+                    width: '100%', 
+                    duration: 1.3, 
+                    ease: 'power3.inOut',
+                    onComplete: () => { if(options.onTargetAction) options.onTargetAction(); }
+                })
+                .to(archiveLoader, { 
+                    opacity: 0, 
+                    duration: 0.5, 
+                    ease: 'power2.in',
+                    onComplete: () => {
+                        clearInterval(timerInterval);
+                        gsap.set(archiveLoader, { display: 'none' });
+                        gsap.set(archiveLoaderBar, { width: '0%' });
+                    } 
+                });
+        }
+
+        // Connect Intercept Links
+        document.getElementById('explore-archive-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            triggerPipelineTransition({
+                title: 'SYS.REDIRECT: ARCHIVE_FETCH_',
+                subtitle: 'DECRYPTING SECURE PRODUCTION INDEXES...',
+                routeName: '#PROJECTS',
+                onTargetAction: () => { lenis.scrollTo('#projects', { immediate: true }); }
+            });
+        });
+
+        document.getElementById('view-resume-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetUrl = e.currentTarget.getAttribute('href');
+            triggerPipelineTransition({
+                title: 'SYS.REDIRECT: FILE_DECRYPT_',
+                subtitle: 'VERIFYING BIOMETRIC CHECKSUM SIGNATURE...',
+                routeName: 'RESUME_PDF',
+                onTargetAction: () => { window.open(targetUrl, '_blank'); }
+            });
+        });
+
+        document.getElementById('contact-gate-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            triggerPipelineTransition({
+                title: 'SYS.REDIRECT: SECURE_FORM_GATE_',
+                subtitle: 'INITIALIZING COMPILED INPUT INTERFACE NODES...',
+                routeName: '#CONTACT_FORM',
+                onTargetAction: () => { lenis.scrollTo('#contact-form-section', { immediate: true }); }
+            });
+        });
+    </script>
+</body>
+</html>
